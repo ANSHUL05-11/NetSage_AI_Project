@@ -1,0 +1,31 @@
+case_id,symptom,topology_note,show_output,expected_fault,osi_layer,concept_tag,severity
+NET-001,PC1 cannot reach Server1 in VLAN 30; gateway ping works,PC1 in VLAN 10; Server1 in VLAN 30; router-on-a-stick,Gi0/0.10 up/up; Gi0/0.30 administratively down/down,Inter-VLAN sub-interface is shutdown,Layer 3,Inter-VLAN Routing,High
+NET-002,PC2 receives no DHCP address,PC2 connected to access VLAN; DHCP server is reachable through router,DHCPDISCOVER repeated; interface is up; DHCP pool has no matching network,DHCP pool/network mismatch,Layer 7,DHCP,High
+NET-003,PC1 can ping gateway but DNS names do not resolve,PC1 uses internal DNS server,ipconfig shows DNS 0.0.0.0; ping 10.10.10.53 succeeds,DNS server address missing/incorrect,Layer 7,DNS,Medium
+NET-004,R1 and R2 do not form OSPF adjacency,R1 Gi0/0 connected to R2 Gi0/0,show ip ospf neighbor empty; interfaces up/up; OSPF enabled on only one side,OSPF not enabled/matched on both sides,Layer 3,OSPF,High
+NET-005,Web server is reachable from inside but not from guest VLAN,Guest traffic crosses edge router,show access-lists shows deny for guest subnet to server subnet,ACL rule blocks required traffic,Layer 4,ACL,Medium
+NET-006,Internal host cannot access translated external service,R1 performs NAT for inside hosts,show ip nat translations empty; inside interface is configured but overload missing,NAT overload configuration missing,Layer 3,NAT,High
+NET-007,Guest Wi-Fi can reach internal server,Guest AP maps clients to guest VLAN,ACL has no deny for guest-to-internal subnet; guest VLAN can route internally,Guest isolation/ACL rule missing,Layer 3/4,Wireless,High
+NET-008,Trunk link does not carry VLAN 30,SW1 Fa0/7 connects to SW2,"show interfaces trunk lists VLANs 10,20 but not 30",VLAN 30 missing from trunk allowed list,Layer 2,VLAN Trunking,Medium
+NET-009,PC3 gets an address but cannot reach outside subnet,PC3 has 192.168.30.20/24,ipconfig shows gateway 192.168.30.1; router interface is 192.168.30.254,Default gateway mismatch,Layer 3,Addressing,High
+NET-010,Switch management IP cannot be reached,SW1 management VLAN is 99,show vlan brief shows VLAN 99; SVI is down/down,Management SVI/interface is down,Layer 2,Switching,Low
+NET-011,PC1 and PC2 on different switches cannot communicate in same VLAN,Access ports configured for VLAN 20,show interfaces trunk shows VLAN 20 absent,VLAN 20 not allowed on inter-switch trunk,Layer 2,VLAN Trunking,High
+NET-012,Branch routes are missing from R1,R2 advertises branch network,show ip ospf neighbor is FULL but branch prefix absent from routing table,Route advertisement/network statement missing,Layer 3,OSPF,High
+NET-013,Finance PC cannot connect to server,Finance PC is on switch access port,show vlan brief shows port assigned to wrong VLAN,Switch port assigned to incorrect VLAN,Layer 2,VLAN,Medium
+NET-014,Branch DHCP clients receive APIPA addresses,Branch router provides DHCP relay,show run interface shows ip helper-address missing,DHCP relay/helper address missing,Layer 7,DHCP,High
+NET-015,Static route does not install,R1 uses static route to remote LAN,show ip route shows no route; configured next hop is unreachable,Invalid/unreachable static route next hop,Layer 3,Static Routing,High
+NET-016,FTP connection is blocked,Client connects through edge firewall/router,show access-lists shows FTP port denied,ACL blocks FTP traffic,Layer 4,ACL,Medium
+NET-017,Static NAT public address does not reach inside server,Public IP mapped to internal server,show ip nat translations has no static mapping,Static NAT mapping missing/incorrect,Layer 3,NAT,High
+NET-018,Wireless clients cannot authenticate through RADIUS,AP uses centralized RADIUS,show run shows incorrect radius-server address,RADIUS server address/configuration incorrect,Layer 7,Wireless,High
+NET-019,Native VLAN mismatch warning on trunk,SW1 Fa0/1 trunks to SW2,show interfaces trunk shows native VLAN 10 on SW1 and 20 on SW2,Native VLAN mismatch,Layer 2,VLAN Trunking,Low
+NET-020,PC cannot reach same-subnet host,PC IP 10.1.1.5/24,Gateway configured as 10.1.2.1; peer is 10.1.1.6,Host addressing/gateway configuration inconsistent,Layer 3,Subnetting,High
+NET-021,OSPF routes are not redistributed,R1 connects OSPF and static routes,show ip route has static routes but OSPF neighbors do not learn them,Redistribution missing,Layer 3,OSPF,Medium
+NET-022,Users cannot access internal server from edge,Edge firewall filters user subnet,show access-lists shows explicit deny for user subnet,ACL blocks user traffic,Layer 4,ACL,Medium
+NET-023,Duplicate IP address detected,Two hosts configured in same subnet,%IP-4-DUPADDR log reports duplicate address,Duplicate IP address,Layer 3,Addressing,High
+NET-024,VTP updates are not received,SW1 and SW2 participate in VTP,show vtp status shows different VTP domain names,VTP domain mismatch,Layer 2,VTP,Medium
+NET-025,Dynamic trunk does not form,SW1 and SW2 connected on uplink,interface is set to access mode instead of trunk/dynamic,Uplink trunk configuration incorrect,Layer 2,Security/Dynamic Trunk,High
+NET-026,Port security shuts down user port,SW1 Fa0/10 connects to user PC,%PORT_SECURITY-2-PSECURE_VIOLATION reported,Port-security violation caused shutdown,Layer 2,Port Security,Medium
+NET-027,HSRP standby does not become active,R1 and R2 provide gateway redundancy,show standby shows timer/priority configuration mismatch,HSRP configuration mismatch,Layer 3,HSRP,Medium
+NET-028,Router sub-interface cannot reach VLAN clients,Router-on-a-stick configured for VLAN 30,show run interface Gi0/0.30 lacks encapsulation dot1Q 30,Missing VLAN encapsulation on sub-interface,Layer 2/3,Inter-VLAN Routing,High
+NET-029,IPv6 SLAAC clients do not obtain global address,R1 advertises IPv6 prefix,show ipv6 interface shows IPv6 routing disabled/no RA,IPv6 routing/RA configuration missing,Layer 3,IPv6,Medium
+NET-030,CDP neighbor is not visible,R1 connected to neighboring Cisco device,show cdp neighbors returns no entries; CDP disabled,CDP disabled on interface/device,Layer 2,CDP,Low

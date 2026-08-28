@@ -1,0 +1,6 @@
+case_id,decision,comment,final_diagnosis
+NET-001,Edited,AI suggested generic routing issue; reviewer confirmed shutdown sub-interface evidence.,Inter-VLAN sub-interface is shutdown
+NET-005,Accepted,ACL deny matches the supplied evidence.,ACL rule blocks required traffic
+NET-007,Rejected,Initial AI hypothesis was not supported; evidence requires review of guest isolation policy.,Guest isolation/ACL rule missing
+NET-023,Edited,Human reviewer confirmed the duplicate-IP log and corrected the affected host description.,Duplicate IP address
+NET-027,Accepted,HSRP evidence supports the diagnosis after configuration verification.,HSRP configuration mismatch
